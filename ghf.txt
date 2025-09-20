@@ -1,0 +1,14 @@
+@GetMapping(value = "/dynamic-image", produces = MediaType.IMAGE_PNG_VALUE)
+public ResponseEntity<byte[]> generateImage() throws IOException {
+    BufferedImage image = new BufferedImage(200, 200, BufferedImage.TYPE_INT_RGB);
+    Graphics2D g = image.createGraphics();
+    g.setColor(Color.BLUE);
+    g.fillRect(0, 0, 200, 200);
+    g.setColor(Color.WHITE);
+    g.drawString("Hello from Java!", 50, 100);
+    g.dispose();
+
+    ByteArrayOutputStream baos = new ByteArrayOutputStream();
+    ImageIO.write(image, "png", baos);
+    return ResponseEntity.ok(baos.toByteArray());
+}
